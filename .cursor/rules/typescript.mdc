@@ -1,0 +1,15 @@
+---
+description: TypeScript / Node conventions
+globs: ["**/*.ts", "**/*.tsx", "**/*.js"]
+alwaysApply: true
+---
+
+# TypeScript / Node
+
+- Use plain, explicit types. Avoid `any` unless there's no reasonable alternative — if you must use it, say why.
+- Avoid deep generic gymnastics or overly clever type utilities. A slightly more verbose but readable type is better.
+- No unnecessary wrapper functions, factories, or design patterns for simple logic.
+- Use async/await, not raw `.then()` chains.
+- Don't add try/catch blocks that just swallow errors silently — if you catch an error, either handle it meaningfully or let it surface.
+- Don't introduce a new npm package without flagging it first — name the package and what it's for, don't just add it.
+- Match existing code style in the file/repo rather than introducing a new pattern.

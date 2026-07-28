@@ -1,0 +1,57 @@
+{
+  "name": "codebase-qa",
+  "version": "1.0.0",
+  "description": "Ask questions about any code repository from the terminal — local embeddings, auto-indexing, grounded answers via Claude.",
+  "main": "dist/cli.js",
+  "bin": {
+    "codebase-qa": "bin/codebase-qa.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "scan": "tsx src/indexer/scanFiles.ts",
+    "chunk": "tsx src/indexer/chunker.ts",
+    "index": "tsx src/indexer/embedder.ts",
+    "search": "tsx src/retriever/search.ts",
+    "ask": "tsx src/agent/answer.ts",
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "test": "tsx --test src/**/*.test.ts"
+  },
+  "keywords": [
+    "cli",
+    "rag",
+    "codebase",
+    "code-search",
+    "embeddings",
+    "claude"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
+    "@babel/parser": "^7.29.7",
+    "@babel/traverse": "^7.29.7",
+    "@babel/types": "^7.29.7",
+    "@huggingface/transformers": "^4.2.0",
+    "@pinecone-database/pinecone": "^8.1.0",
+    "chalk": "^5.6.2",
+    "commander": "^15.0.0",
+    "dotenv": "^17.4.2",
+    "glob": "^13.0.6",
+    "ignore": "^7.0.6",
+    "openai": "^6.49.0",
+    "tiktoken": "^1.0.22",
+    "vectra": "^0.15.0"
+  },
+  "devDependencies": {
+    "@types/babel__traverse": "^7.28.0",
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  }
+}

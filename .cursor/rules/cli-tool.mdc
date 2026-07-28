@@ -1,0 +1,15 @@
+---
+description: Rules specific to building this CLI tool
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# This project
+
+This is a Node/TypeScript CLI tool (codebase-qa style project): scans a repo, chunks code, embeds locally, retrieves relevant chunks, and answers questions using an LLM API.
+
+- Keep indexing and answering as separate steps/commands. Don't merge them back together for convenience.
+- Local-first by default: local embeddings, local vector store, no cloud calls unless explicitly required (e.g. the final LLM answer call).
+- Don't add a server, API layer, or web UI unless explicitly asked. This stays a CLI.
+- Don't hardcode API keys or file paths specific to one machine. Config should work for any user who installs this.
+- When something involves an external package's real behavior (transformers.js, vectra, commander, etc.), don't assume the API — check the actual usage/docs if uncertain, or say you're not fully sure.

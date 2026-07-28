@@ -1,0 +1,18 @@
+---
+description: General coding behavior for this project
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Core rules
+
+- Keep code simple. Prefer the boring, obvious solution over a clever one.
+- Do not add comments unless the logic is genuinely non-obvious. No comments that just restate what the code does.
+- Do not add extra abstraction, config options, or "future-proofing" that wasn't asked for.
+- If unsure about an API, library method, file, or behavior — say so directly. Do not guess and present it as fact.
+- Never invent file paths, function names, package names, or APIs that you have not seen in this codebase or verified exist. If you're not sure a package/function exists, say that instead of assuming.
+- If you need to check something (a file's contents, a package's actual API), read the file or ask, don't assume.
+- Do not silently change unrelated code while doing a task. Only touch what the task requires.
+- If a task is ambiguous, ask one direct question instead of guessing and building the wrong thing.
+- No placeholder/TODO code presented as done. If something is incomplete, say clearly what's missing.
+- Prefer small, working, testable steps over one large untested change.
